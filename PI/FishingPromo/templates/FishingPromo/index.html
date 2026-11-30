@@ -1,0 +1,113 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FishingPromo | Equipamentos de pesca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="{% static 'FishingPromo/catalogo.css' %}">
+  <script src="{% static 'FishingPromo/catalogo.js' %}" defer></script>
+</head>
+<body data-api="{% url 'equipamentos' %}">
+  <header class="topo">
+    <div class="largura barra">
+      <a class="marca-site" href="{% url 'catalogo' %}">Fishing<span>Promo</span></a>
+      <nav aria-label="Links principais">
+        <a href="#carrinho">Carrinho <span id="contador">0</span></a>
+        <a href="{% url 'admin:index' %}">Admin Django</a>
+      </nav>
+    </div>
+    <div class="largura abertura">
+      <h1>Equipamentos<br>de pesca<span>.</span></h1>
+    </div>
+  </header>
+
+  <main class="largura painel">
+    <section aria-labelledby="titulo-catalogo">
+      <div class="cabecalho-catalogo">
+        <h2 id="titulo-catalogo">Catálogo</h2>
+        <p id="resumo">Carregando equipamentos…</p>
+      </div>
+      <div class="catalogo" id="catalogo"></div>
+    </section>
+
+    <aside class="lateral" aria-label="Cadastro e carrinho">
+      <section class="caixa">
+        <h2>Novo equipamento</h2>
+        <form id="cadastro" novalidate>
+          {% csrf_token %}
+          <label>Nome e modelo <span aria-hidden="true">*</span><input name="nome_modelo" required maxlength="160"></label>
+          <div class="duas-colunas">
+            <label>Marca <span aria-hidden="true">*</span><input name="marca" required maxlength="100"></label>
+            <label>Tipo<input name="tipo" maxlength="80" placeholder="Ex. Molinete"></label>
+            <label>Preço em R$ <span aria-hidden="true">*</span><input name="preco" type="text" inputmode="decimal" required placeholder="0,00"></label>
+            <label>Ano<input name="ano" type="number" min="1" step="1"></label>
+          </div>
+          <label>Quantidade<input name="quantidade" type="number" min="0" step="1" value="0"></label>
+          <label>Imagem do produto <small>(opcional)</small>
+            <input name="imagem_url" type="url" maxlength="2048" placeholder="https://exemplo.com/foto.jpg">
+          </label>
+          <label class="check"><input name="disponivel" type="checkbox"> Disponível em estoque</label>
+          <p class="erro" role="alert"></p>
+          <button type="submit">Cadastrar equipamento</button>
+        </form>
+      </section>
+      <section class="caixa" id="carrinho">
+        <h2>Carrinho</h2>
+        <p id="carrinho-vazio">Seu carrinho está vazio.</p>
+        <ul id="itens-carrinho"></ul>
+      </section>
+    </aside>
+    <p id="aviso" role="status"></p>
+  </main>
+
+  <template id="modelo-card">
+    <article class="equipamento">
+      <div class="miniatura">
+        <span class="sem-imagem">Imagem indisponível</span>
+        <img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" hidden>
+      </div>
+      <div class="detalhes">
+        <p class="categoria"></p>
+        <h3></h3>
+        <p class="marca"></p>
+        <p class="preco"></p>
+        <p class="estoque"></p>
+      </div>
+      <div class="acoes">
+        <button type="button" class="adicionar">Adicionar ao carrinho</button>
+        <div class="acoes-estoque">
+          <button type="button" class="alternativo editar">Editar estoque</button>
+          <button type="button" class="alternativo excluir">Excluir</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="imagens-iniciais">
+    <span data-nome="Molinete Sienna 2500 FG" data-marca="Shimano" data-src="{% static 'FishingPromo/imagens/molinete.webp' %}"></span>
+    <span data-nome="Carretilha SLX 150 A" data-marca="Shimano" data-src="{% static 'FishingPromo/imagens/carretilha.webp' %}"></span>
+    <span data-nome="Vara Aird-X" data-marca="Daiwa" data-src="{% static 'FishingPromo/imagens/vara.webp' %}"></span>
+  </template>
+
+  <dialog id="edicao" aria-labelledby="titulo-edicao">
+    <h2 id="titulo-edicao">Editar preço e estoque</h2>
+    <p id="item-edicao"></p>
+    <form novalidate>
+      <div class="duas-colunas">
+        <label>Preço em R$ <span aria-hidden="true">*</span><input name="preco" type="text" inputmode="decimal" required></label>
+        <label>Quantidade<input name="quantidade" type="number" min="0" step="1"></label>
+      </div>
+      <label class="check"><input name="disponivel" type="checkbox"> Disponível em estoque</label>
+      <p class="erro" role="alert"></p>
+      <div class="duas-colunas">
+        <button type="button" class="alternativo" id="cancelar">Cancelar</button>
+        <button type="submit">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,41 @@
+[
+{
+  "model": "fishingpromo.equipamento",
+  "pk": 1,
+  "fields": {
+    "nome_modelo": "Molinete Sienna 2500 FG",
+    "marca": "Shimano",
+    "tipo": "Molinete",
+    "preco": "229.90",
+    "ano": null,
+    "disponivel": true,
+    "quantidade": 8
+  }
+},
+{
+  "model": "fishingpromo.equipamento",
+  "pk": 2,
+  "fields": {
+    "nome_modelo": "Carretilha SLX 150 A",
+    "marca": "Shimano",
+    "tipo": "Carretilha",
+    "preco": "699.90",
+    "ano": null,
+    "disponivel": true,
+    "quantidade": 4
+  }
+},
+{
+  "model": "fishingpromo.equipamento",
+  "pk": 3,
+  "fields": {
+    "nome_modelo": "Vara Aird-X",
+    "marca": "Daiwa",
+    "tipo": "Vara",
+    "preco": "359.90",
+    "ano": null,
+    "disponivel": false,
+    "quantidade": 0
+  }
+}
+]
